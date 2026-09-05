@@ -1,0 +1,8 @@
+services:
+  ups-mail:
+    build: .
+    image: ups-gmail-clone:latest
+    container_name: ups-mail
+    ports:
+      - "8080:80"
+    restart: unless-stopped

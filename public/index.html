@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inbox - fabousha@ups.com - UPS Mail</title>
+  <link rel="icon" href="assets/ups-logo.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <button class="icon-btn" id="menu-btn" aria-label="Main menu">&#9776;</button>
+    <a class="brand" href="#inbox">
+      <img src="assets/ups-logo.svg" alt="UPS" class="brand-logo">
+      <span class="brand-text">Mail</span>
+    </a>
+    <div class="search">
+      <span class="search-icon">&#128269;</span>
+      <input type="search" id="search" placeholder="Search mail" aria-label="Search mail">
+    </div>
+    <div class="topbar-right">
+      <button class="icon-btn" aria-label="Settings">&#9881;</button>
+      <button class="avatar-btn" id="account-btn" aria-label="UPS Account: fabousha@ups.com">
+        <img src="assets/ups-logo.svg" alt="" class="avatar">
+      </button>
+      <div class="account-menu hidden" id="account-menu">
+        <img src="assets/ups-logo.svg" alt="" class="avatar avatar-lg">
+        <div class="account-name">Firas Abou-Shamalah</div>
+        <div class="account-email" id="account-email"></div>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <nav class="sidenav" id="sidenav">
+      <button class="compose-btn" id="compose-btn">
+        <span class="compose-icon">&#43;</span> Compose
+      </button>
+      <ul class="folders" id="folders">
+        <li><a href="#inbox" data-folder="inbox"><span class="folder-icon">&#9993;</span> Inbox <span class="count" id="count-inbox"></span></a></li>
+        <li><a href="#starred" data-folder="starred"><span class="folder-icon">&#9734;</span> Starred</a></li>
+        <li><a href="#snoozed" data-folder="snoozed"><span class="folder-icon">&#128339;</span> Snoozed</a></li>
+        <li><a href="#sent" data-folder="sent"><span class="folder-icon">&#10148;</span> Sent <span class="count" id="count-sent"></span></a></li>
+        <li><a href="#drafts" data-folder="drafts"><span class="folder-icon">&#128196;</span> Drafts</a></li>
+      </ul>
+    </nav>
+
+    <main class="content">
+      <div class="toolbar">
+        <label class="checkbox"><input type="checkbox" aria-label="Select all"></label>
+        <button class="icon-btn" id="refresh-btn" aria-label="Refresh">&#8635;</button>
+        <span class="toolbar-title" id="folder-title">Inbox</span>
+        <span class="spacer"></span>
+        <span class="pager" id="pager"></span>
+      </div>
+      <section class="mail-list" id="mail-list" aria-live="polite"></section>
+      <section class="mail-view hidden" id="mail-view">
+        <div class="mail-view-toolbar">
+          <button class="icon-btn" id="back-btn" aria-label="Back">&#8592;</button>
+        </div>
+        <h2 class="mail-view-subject" id="view-subject"></h2>
+        <div class="mail-view-meta">
+          <img src="assets/ups-logo.svg" alt="" class="avatar">
+          <div>
+            <div><strong id="view-from"></strong></div>
+            <div class="muted">to <span id="view-to"></span></div>
+          </div>
+          <span class="spacer"></span>
+          <span class="muted" id="view-date"></span>
+        </div>
+        <pre class="mail-view-body" id="view-body"></pre>
+      </section>
+    </main>
+  </div>
+
+  <div class="compose hidden" id="compose" role="dialog" aria-label="New Message">
+    <div class="compose-header">
+      <span>New Message</span>
+      <span class="spacer"></span>
+      <button class="icon-btn light" id="compose-close" aria-label="Close">&#10005;</button>
+    </div>
+    <form id="compose-form" autocomplete="off">
+      <div class="compose-row"><label for="to">To</label><input id="to" name="to" type="text" required></div>
+      <div class="compose-row"><input id="subject" name="subject" type="text" placeholder="Subject"></div>
+      <textarea id="body" name="body" placeholder="" rows="10"></textarea>
+      <div class="compose-signature" id="compose-signature"></div>
+      <div class="compose-footer">
+        <button type="submit" class="send-btn" id="send-btn">Send</button>
+        <span class="spacer"></span>
+        <button type="button" class="icon-btn" id="compose-discard" aria-label="Discard draft">&#128465;</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="toast hidden" id="toast" role="status">
+    <span id="toast-text">Message sent</span>
+    <a href="#sent" id="toast-view">View message</a>
+    <button class="icon-btn light" id="toast-close" aria-label="Close">&#10005;</button>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
