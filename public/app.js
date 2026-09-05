@@ -1,7 +1,7 @@
 (function () {
   'use strict';
 
-  var USER = { name: 'Firas Abou-Shamalah', email: 'fabousha@ups.com' };
+  var USER = MockMail.USER;
   var SIGNATURE = [
     'Firas Abou-Shamalah',
     'fabousha@ups.com',
@@ -10,41 +10,41 @@
     '55 Glenlake Parkway, NE, Atlanta, Georgia 30328'
   ].join('\n');
   var STORAGE_KEY = 'ups-mail-sent';
+  var PAGE_SIZE = 50;
 
-  var inbox = [
-    { id: 'i1', from: 'UPS Security Operations', fromEmail: 'secops@ups.com', to: USER.email, subject: 'Weekly threat briefing', body: 'Team,\n\nAttached is this week\'s threat briefing. Highlights: phishing volume down 12%, two new IOC sets added to the SIEM.\n\n- SecOps', date: hoursAgo(1), unread: true, starred: false },
-    { id: 'i2', from: 'Package Tracking', fromEmail: 'tracking@ups.com', to: USER.email, subject: 'Your shipment 1Z999AA10123456784 is out for delivery', body: 'Good news! Your package is on the way and will arrive today by 7:00 PM.', date: hoursAgo(3), unread: true, starred: true },
-    { id: 'i3', from: 'Enterprise Architecture', fromEmail: 'ea@ups.com', to: USER.email, subject: 'Zero Trust roadmap review - Thursday 2pm', body: 'Reminder: the Zero Trust roadmap review is Thursday at 2pm ET in Glenlake conference room 4B.', date: hoursAgo(6), unread: false, starred: false },
-    { id: 'i4', from: 'IT Service Desk', fromEmail: 'servicedesk@ups.com', to: USER.email, subject: 'Scheduled maintenance: SSO gateway', body: 'The SSO gateway will undergo maintenance Saturday 01:00-03:00 ET. No action is required.', date: daysAgo(1), unread: false, starred: false },
-    { id: 'i5', from: 'Vendor Risk Management', fromEmail: 'vrm@ups.com', to: USER.email, subject: 'Q3 vendor assessments due', body: 'Please complete the outstanding Q3 vendor security assessments by end of month.', date: daysAgo(2), unread: false, starred: false },
-    { id: 'i6', from: 'UPS Learning', fromEmail: 'learning@ups.com', to: USER.email, subject: 'New course: Secure Cloud Foundations', body: 'A new course has been assigned to you. Complete it within 30 days.', date: daysAgo(4), unread: false, starred: false }
-  ];
+  var messages = MockMail.generate(400).concat(loadSent());
+  var byId = {};
+  messages.forEach(function (m) { byId[m.id] = m; });
 
-  var sent = loadSent();
-  var state = { folder: 'inbox', viewing: null };
+  var state = { folder: 'inbox', label: null, viewing: null, page: 0 };
 
   var $ = function (id) { return document.getElementById(id); };
   var els = {
     list: $('mail-list'), view: $('mail-view'), title: $('folder-title'), pager: $('pager'),
     compose: $('compose'), form: $('compose-form'), to: $('to'), subject: $('subject'), body: $('body'),
-    toast: $('toast'), toastText: $('toast-text'), sidenav: $('sidenav'), accountMenu: $('account-menu')
+    toast: $('toast'), toastText: $('toast-text'), sidenav: $('sidenav'), accountMenu: $('account-menu'),
+    folders: $('folders'), labels: $('labels')
   };
 
   $('account-email').textContent = USER.email;
   $('compose-signature').textContent = SIGNATURE;
 
-  function hoursAgo(h) { return new Date(Date.now() - h * 3600e3); }
-  function daysAgo(d) { return hoursAgo(d * 24); }
-
   function loadSent() {
     try {
       var raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return [];
-      return JSON.parse(raw).map(function (m) { m.date = new Date(m.date); return m; });
+      return JSON.parse(raw).map(function (m) {
+        m.date = new Date(m.date);
+        m.folder = m.folder || 'sent';
+        m.labels = m.labels || [];
+        m.userSent = true;
+        return m;
+      });
     } catch (e) { return []; }
   }
   function saveSent() {
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(sent)); } catch (e) { /* in-memory only */ }
+    var userSent = messages.filter(function (m) { return m.userSent; });
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(userSent)); } catch (e) { /* in-memory only */ }
   }
 
   function formatDate(d) {
@@ -55,55 +55,118 @@
     return d.toLocaleDateString([], { month: 'short', day: 'numeric' });
   }
 
-  function messagesFor(folder) {
-    switch (folder) {
-      case 'inbox': return inbox;
-      case 'sent': return sent;
-      case 'starred': return inbox.concat(sent).filter(function (m) { return m.starred; });
-      default: return [];
+  function inScope(m) {
+    if (state.label) return m.labels.indexOf(state.label) !== -1 && m.folder !== 'spam' && m.folder !== 'trash';
+    switch (state.folder) {
+      case 'inbox': return m.folder === 'inbox' && !m.snoozed;
+      case 'starred': return m.starred && m.folder !== 'spam' && m.folder !== 'trash';
+      case 'snoozed': return m.snoozed && m.folder === 'inbox';
+      case 'important': return m.important && m.folder !== 'spam' && m.folder !== 'trash';
+      case 'archive': return m.folder !== 'spam' && m.folder !== 'trash' && m.folder !== 'drafts';
+      default: return m.folder === state.folder;
     }
   }
 
-  function render() {
-    var folder = state.folder;
-    var msgs = messagesFor(folder).slice().sort(function (a, b) { return b.date - a.date; });
+  function currentMessages() {
     var q = $('search').value.trim().toLowerCase();
-    if (q) {
-      msgs = msgs.filter(function (m) {
-        return (m.subject + ' ' + m.body + ' ' + m.from + ' ' + m.to).toLowerCase().indexOf(q) !== -1;
-      });
-    }
+    return messages.filter(inScope).filter(function (m) {
+      return !q || (m.subject + ' ' + m.body + ' ' + m.from + ' ' + m.to).toLowerCase().indexOf(q) !== -1;
+    }).sort(function (a, b) { return b.date - a.date; });
+  }
 
-    document.querySelectorAll('#folders a').forEach(function (a) {
-      a.classList.toggle('active', a.dataset.folder === folder);
+  function count(pred) { return messages.filter(pred).length; }
+
+  function renderNav() {
+    els.folders.innerHTML = '';
+    MockMail.FOLDERS.forEach(function (f) {
+      var li = document.createElement('li');
+      var a = document.createElement('a');
+      a.href = '#' + f.id;
+      a.dataset.folder = f.id;
+      a.className = (!state.label && state.folder === f.id) ? 'active' : '';
+      var n = '';
+      if (f.id === 'inbox') n = count(function (m) { return m.folder === 'inbox' && m.unread && !m.snoozed; });
+      else if (f.id === 'drafts') n = count(function (m) { return m.folder === 'drafts'; });
+      else if (f.id === 'spam') n = count(function (m) { return m.folder === 'spam'; });
+      a.innerHTML = '<span class="folder-icon"></span><span class="folder-name"></span><span class="count"></span>';
+      a.querySelector('.folder-icon').textContent = f.icon;
+      a.querySelector('.folder-name').textContent = f.name;
+      a.querySelector('.count').textContent = n || '';
+      li.appendChild(a);
+      els.folders.appendChild(li);
     });
-    els.title.textContent = folder.charAt(0).toUpperCase() + folder.slice(1);
-    els.pager.textContent = msgs.length ? '1-' + msgs.length + ' of ' + msgs.length : '';
-    $('count-inbox').textContent = inbox.filter(function (m) { return m.unread; }).length || '';
-    $('count-sent').textContent = sent.length || '';
-    document.title = els.title.textContent + ' - ' + USER.email + ' - UPS Mail';
+
+    els.labels.innerHTML = '';
+    MockMail.LABELS.forEach(function (l) {
+      var li = document.createElement('li');
+      var a = document.createElement('a');
+      a.href = '#label/' + l.id;
+      a.dataset.label = l.id;
+      a.className = state.label === l.id ? 'active' : '';
+      var n = count(function (m) { return m.labels.indexOf(l.id) !== -1 && m.folder === 'inbox' && m.unread; });
+      a.innerHTML = '<span class="folder-icon label-dot"></span><span class="folder-name"></span><span class="count"></span>';
+      a.querySelector('.label-dot').style.background = l.color;
+      a.querySelector('.folder-name').textContent = l.name;
+      a.querySelector('.count').textContent = n || '';
+      li.appendChild(a);
+      els.labels.appendChild(li);
+    });
+  }
+
+  function scopeTitle() {
+    if (state.label) {
+      return MockMail.LABELS.filter(function (l) { return l.id === state.label; })[0].name;
+    }
+    var f = MockMail.FOLDERS.filter(function (x) { return x.id === state.folder; })[0];
+    return f ? f.name : state.folder;
+  }
+
+  function render() {
+    renderNav();
+    var msgs = currentMessages();
+    var pages = Math.max(1, Math.ceil(msgs.length / PAGE_SIZE));
+    state.page = Math.min(state.page, pages - 1);
+    var start = state.page * PAGE_SIZE;
+    var pageMsgs = msgs.slice(start, start + PAGE_SIZE);
+
+    els.title.textContent = scopeTitle();
+    els.pager.textContent = msgs.length ? (start + 1) + '-' + (start + pageMsgs.length) + ' of ' + msgs.length : '';
+    $('prev-page').disabled = state.page === 0;
+    $('next-page').disabled = state.page >= pages - 1;
+    document.title = scopeTitle() + ' - ' + USER.email + ' - UPS Mail';
 
     els.list.innerHTML = '';
     if (!msgs.length) {
       var empty = document.createElement('div');
       empty.className = 'empty';
-      empty.textContent = folder === 'sent' ? 'No sent messages yet.' : 'Nothing here.';
+      empty.textContent = state.folder === 'sent' ? 'No sent messages yet.' : 'Nothing here.';
       els.list.appendChild(empty);
     }
-    msgs.forEach(function (m) {
+    pageMsgs.forEach(function (m) {
       var row = document.createElement('div');
       row.className = 'mail-row' + (m.unread ? ' unread' : '') + (m.starred ? ' starred' : '');
       row.dataset.id = m.id;
-      var who = folder === 'sent' ? 'To: ' + m.to : m.from;
-      var snippet = m.body.split('\n')[0];
+      var who = (m.folder === 'sent' || m.folder === 'drafts') ? (m.folder === 'drafts' ? 'Draft' : 'To: ' + m.to) : m.from;
       row.innerHTML =
         '<span class="star" data-star>' + (m.starred ? '\u2605' : '\u2606') + '</span>' +
         '<span class="who"></span>' +
-        '<span class="subj"><span class="subj-text"></span> <span class="snippet"></span></span>' +
+        '<span class="subj"><span class="chips"></span><span class="subj-text"></span> <span class="snippet"></span></span>' +
         '<span class="when"></span>';
       row.querySelector('.who').textContent = who;
+      if (m.folder === 'drafts') row.querySelector('.who').classList.add('draft');
+      var chips = row.querySelector('.chips');
+      m.labels.forEach(function (id) {
+        var l = MockMail.LABELS.filter(function (x) { return x.id === id; })[0];
+        if (!l) return;
+        var chip = document.createElement('span');
+        chip.className = 'chip';
+        chip.textContent = l.name;
+        chip.style.borderColor = l.color;
+        chip.style.color = l.color;
+        chips.appendChild(chip);
+      });
       row.querySelector('.subj-text').textContent = m.subject || '(no subject)';
-      row.querySelector('.snippet').textContent = '- ' + snippet;
+      row.querySelector('.snippet').textContent = '- ' + m.body.split('\n').filter(Boolean)[0];
       row.querySelector('.when').textContent = formatDate(m.date);
       els.list.appendChild(row);
     });
@@ -114,16 +177,26 @@
       var v = state.viewing;
       $('view-subject').textContent = v.subject || '(no subject)';
       $('view-from').textContent = v.from + ' <' + v.fromEmail + '>';
-      $('view-to').textContent = v.to;
+      $('view-to').textContent = v.to || '(no recipient)';
       $('view-date').textContent = v.date.toLocaleString();
       $('view-body').textContent = v.body;
+      var vl = $('view-labels');
+      vl.innerHTML = '';
+      v.labels.forEach(function (id) {
+        var l = MockMail.LABELS.filter(function (x) { return x.id === id; })[0];
+        var chip = document.createElement('span');
+        chip.className = 'chip';
+        chip.textContent = l.name;
+        chip.style.borderColor = l.color;
+        chip.style.color = l.color;
+        vl.appendChild(chip);
+      });
     }
   }
 
   function openMessage(id) {
-    var all = inbox.concat(sent);
-    var m = all.filter(function (x) { return x.id === id; })[0];
-    if (!m) return;
+    var m = byId[id];
+    if (!m) { render(); return; }
     m.unread = false;
     state.viewing = m;
     render();
@@ -132,10 +205,24 @@
   function navigate() {
     var hash = (location.hash || '#inbox').slice(1);
     var parts = hash.split('/');
-    state.folder = parts[0] || 'inbox';
     state.viewing = null;
+    var prevScope = state.label ? 'label/' + state.label : state.folder;
+    if (parts[0] === 'label') {
+      state.label = parts[1] || null;
+      state.folder = 'inbox';
+      parts = parts.slice(1);
+    } else {
+      state.label = null;
+      state.folder = parts[0] || 'inbox';
+    }
+    var newScope = state.label ? 'label/' + state.label : state.folder;
+    if (newScope !== prevScope) state.page = 0;
     if (parts[1]) { openMessage(parts[1]); return; }
     render();
+  }
+
+  function currentScopeHash() {
+    return state.label ? '#label/' + state.label : '#' + state.folder;
   }
 
   // Compose
@@ -165,10 +252,16 @@
       subject: subject,
       body: body.replace(/\s+$/, '') + '\n\n--\n' + SIGNATURE,
       date: new Date(),
+      folder: 'sent',
+      labels: [],
       unread: false,
-      starred: false
+      starred: false,
+      important: false,
+      snoozed: false,
+      userSent: true
     };
-    sent.unshift(msg);
+    messages.push(msg);
+    byId[msg.id] = msg;
     saveSent();
     return msg;
   }
@@ -190,9 +283,11 @@
   $('compose-discard').addEventListener('click', closeCompose);
   $('toast-close').addEventListener('click', function () { els.toast.classList.add('hidden'); });
   $('toast-view').addEventListener('click', function () { els.toast.classList.add('hidden'); });
-  $('back-btn').addEventListener('click', function () { location.hash = '#' + state.folder; });
+  $('back-btn').addEventListener('click', function () { location.hash = currentScopeHash(); });
   $('refresh-btn').addEventListener('click', render);
-  $('search').addEventListener('input', render);
+  $('prev-page').addEventListener('click', function () { state.page--; render(); els.list.scrollTop = 0; });
+  $('next-page').addEventListener('click', function () { state.page++; render(); els.list.scrollTop = 0; });
+  $('search').addEventListener('input', function () { state.page = 0; render(); });
   $('menu-btn').addEventListener('click', function () { els.sidenav.classList.toggle('collapsed'); });
   $('account-btn').addEventListener('click', function (e) {
     e.stopPropagation();
@@ -209,13 +304,13 @@
     var row = e.target.closest('.mail-row');
     if (!row) return;
     if (e.target.hasAttribute('data-star')) {
-      var m = inbox.concat(sent).filter(function (x) { return x.id === row.dataset.id; })[0];
+      var m = byId[row.dataset.id];
       m.starred = !m.starred;
       saveSent();
       render();
       return;
     }
-    location.hash = '#' + state.folder + '/' + row.dataset.id;
+    location.hash = currentScopeHash() + '/' + row.dataset.id;
   });
   window.addEventListener('hashchange', navigate);
 

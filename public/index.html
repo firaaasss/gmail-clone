@@ -36,13 +36,9 @@
       <button class="compose-btn" id="compose-btn">
         <span class="compose-icon">&#43;</span> Compose
       </button>
-      <ul class="folders" id="folders">
-        <li><a href="#inbox" data-folder="inbox"><span class="folder-icon">&#9993;</span> Inbox <span class="count" id="count-inbox"></span></a></li>
-        <li><a href="#starred" data-folder="starred"><span class="folder-icon">&#9734;</span> Starred</a></li>
-        <li><a href="#snoozed" data-folder="snoozed"><span class="folder-icon">&#128339;</span> Snoozed</a></li>
-        <li><a href="#sent" data-folder="sent"><span class="folder-icon">&#10148;</span> Sent <span class="count" id="count-sent"></span></a></li>
-        <li><a href="#drafts" data-folder="drafts"><span class="folder-icon">&#128196;</span> Drafts</a></li>
-      </ul>
+      <ul class="folders" id="folders"></ul>
+      <div class="nav-section">Labels</div>
+      <ul class="folders" id="labels"></ul>
     </nav>
 
     <main class="content">
@@ -52,13 +48,15 @@
         <span class="toolbar-title" id="folder-title">Inbox</span>
         <span class="spacer"></span>
         <span class="pager" id="pager"></span>
+        <button class="icon-btn" id="prev-page" aria-label="Newer">&#8249;</button>
+        <button class="icon-btn" id="next-page" aria-label="Older">&#8250;</button>
       </div>
       <section class="mail-list" id="mail-list" aria-live="polite"></section>
       <section class="mail-view hidden" id="mail-view">
         <div class="mail-view-toolbar">
           <button class="icon-btn" id="back-btn" aria-label="Back">&#8592;</button>
         </div>
-        <h2 class="mail-view-subject" id="view-subject"></h2>
+        <h2 class="mail-view-subject"><span id="view-subject"></span> <span class="chips" id="view-labels"></span></h2>
         <div class="mail-view-meta">
           <img src="assets/ups-logo.svg" alt="" class="avatar">
           <div>
@@ -98,6 +96,7 @@
     <button class="icon-btn light" id="toast-close" aria-label="Close">&#10005;</button>
   </div>
 
+  <script src="mock-data.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

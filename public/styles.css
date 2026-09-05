@@ -66,7 +66,6 @@ body {
 .layout { display: flex; flex: 1; min-height: 0; }
 .sidenav { width: 256px; padding: 8px 12px; flex-shrink: 0; }
 .sidenav.collapsed { width: 72px; }
-.sidenav.collapsed .folders a span:not(.folder-icon), .sidenav.collapsed .compose-btn span + * { display: none; }
 .compose-btn {
   display: inline-flex; align-items: center; gap: 12px; height: 56px; padding: 0 24px 0 16px;
   margin: 8px 0 16px; border: none; border-radius: 16px; cursor: pointer;
@@ -82,7 +81,15 @@ body {
 }
 .folders a:hover { background: rgba(53,28,21,.08); }
 .folders a.active { background: var(--ups-gold-soft); font-weight: 700; color: var(--ups-brown); }
-.folder-icon { width: 20px; text-align: center; }
+.folder-icon { width: 20px; text-align: center; flex-shrink: 0; }
+.folder-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.label-dot { width: 12px; height: 12px; border-radius: 50%; margin: 0 4px; display: inline-block; }
+.nav-section { margin: 16px 0 4px 24px; font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .5px; }
+.sidenav { overflow-y: auto; }
+.sidenav.collapsed .nav-section, .sidenav.collapsed .folder-name, .sidenav.collapsed .count { display: none; }
+.chip { display: inline-block; font-size: 11px; font-weight: 500; line-height: 16px; padding: 0 6px; margin-right: 6px; border: 1px solid; border-radius: 4px; background: #fff; vertical-align: middle; }
+.mail-row .who.draft { color: #c5221f; }
+.toolbar .icon-btn:disabled { opacity: .3; cursor: default; }
 .count { margin-left: auto; font-size: 12px; }
 
 .content {

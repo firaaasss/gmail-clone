@@ -35,6 +35,10 @@ Stop with `Ctrl+C` (or `docker compose down`).
 4. Click **Send** – the "Message sent" toast appears.
 5. Open **Sent** in the left nav and click the message to view it, signature included.
 
+## Mock data
+
+`public/mock-data.js` deterministically generates ~445 mock emails on every load (seeded PRNG, no network): ~250 in Inbox, plus All Mail, Spam, Trash, Starred, Important, Snoozed, 40 Sent and 5 Drafts, tagged with labels (Security, Shipments, Engineering, Leadership, HR & Benefits, Finance, Vendors, Facilities). The list paginates 50 per page and the search box filters live. Only messages you send from the compose window persist (localStorage).
+
 ## Stack
 
 Static HTML/CSS/vanilla JS in `public/`, served by nginx (`Dockerfile`, `nginx.conf`). No build step or dependencies. To develop without Docker, serve `public/` with any static server, e.g. `python3 -m http.server -d public 8080`.
