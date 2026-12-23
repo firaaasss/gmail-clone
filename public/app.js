@@ -116,7 +116,8 @@
 
   function scopeTitle() {
     if (state.label) {
-      return MockMail.LABELS.filter(function (l) { return l.id === state.label; })[0].name;
+      var l = MockMail.LABELS.filter(function (x) { return x.id === state.label; })[0];
+      return l ? l.name : state.label;
     }
     var f = MockMail.FOLDERS.filter(function (x) { return x.id === state.folder; })[0];
     return f ? f.name : state.folder;
