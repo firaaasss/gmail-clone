@@ -4,12 +4,12 @@
   var USER = MockMail.USER;
   var SIGNATURE = [
     'Firas Abou-Shamalah',
-    'fabousha@ups.com',
+    'firas.abou-shamalah@bombardier.com',
     'Chief Security Architect',
-    'UPS HQ',
-    '55 Glenlake Parkway, NE, Atlanta, Georgia 30328'
+    'Bombardier Aviation HQ',
+    '400 Côte-Vertu Road West, Dorval, Québec H4S 1Y9'
   ].join('\n');
-  var STORAGE_KEY = 'ups-mail-sent';
+  var STORAGE_KEY = 'bombardier-mail-sent';
   var PAGE_SIZE = 50;
 
   var messages = MockMail.generate(400).concat(loadSent());
@@ -22,11 +22,12 @@
   var els = {
     list: $('mail-list'), view: $('mail-view'), title: $('folder-title'), pager: $('pager'),
     compose: $('compose'), form: $('compose-form'), to: $('to'), subject: $('subject'), body: $('body'),
-    toast: $('toast'), toastText: $('toast-text'), sidenav: $('sidenav'), accountMenu: $('account-menu'),
-    folders: $('folders'), labels: $('labels')
+    toast: $('toast'), toastText: $('toast-text'), sidenav: $('sidenav'), navBackdrop: $('nav-backdrop'),
+    accountMenu: $('account-menu'), folders: $('folders'), labels: $('labels')
   };
 
   $('account-email').textContent = USER.email;
+  $('compose-from').textContent = USER.email;
   $('compose-signature').textContent = SIGNATURE;
 
   function loadSent() {
@@ -115,7 +116,8 @@
 
   function scopeTitle() {
     if (state.label) {
-      return MockMail.LABELS.filter(function (l) { return l.id === state.label; })[0].name;
+      var l = MockMail.LABELS.filter(function (x) { return x.id === state.label; })[0];
+      return l ? l.name : state.label;
     }
     var f = MockMail.FOLDERS.filter(function (x) { return x.id === state.folder; })[0];
     return f ? f.name : state.folder;
@@ -133,7 +135,7 @@
     els.pager.textContent = msgs.length ? (start + 1) + '-' + (start + pageMsgs.length) + ' of ' + msgs.length : '';
     $('prev-page').disabled = state.page === 0;
     $('next-page').disabled = state.page >= pages - 1;
-    document.title = scopeTitle() + ' - ' + USER.email + ' - UPS Mail';
+    document.title = scopeTitle() + ' - ' + USER.email + ' - Bombardier Mail';
 
     els.list.innerHTML = '';
     if (!msgs.length) {
@@ -277,8 +279,23 @@
     render();
   });
 
+  function closeNavDrawer() {
+    els.sidenav.classList.remove('open');
+    els.navBackdrop.classList.add('hidden');
+  }
+  function toggleNav() {
+    if (window.matchMedia('(max-width: 800px)').matches) {
+      var opening = !els.sidenav.classList.contains('open');
+      els.sidenav.classList.toggle('open', opening);
+      els.navBackdrop.classList.toggle('hidden', !opening);
+    } else {
+      els.sidenav.classList.toggle('collapsed');
+    }
+  }
+
   // Events
-  $('compose-btn').addEventListener('click', openCompose);
+  $('compose-btn').addEventListener('click', function () { closeNavDrawer(); openCompose(); });
+  $('fab-compose').addEventListener('click', openCompose);
   $('compose-close').addEventListener('click', closeCompose);
   $('compose-discard').addEventListener('click', closeCompose);
   $('toast-close').addEventListener('click', function () { els.toast.classList.add('hidden'); });
@@ -288,7 +305,12 @@
   $('prev-page').addEventListener('click', function () { state.page--; render(); els.list.scrollTop = 0; });
   $('next-page').addEventListener('click', function () { state.page++; render(); els.list.scrollTop = 0; });
   $('search').addEventListener('input', function () { state.page = 0; render(); });
-  $('menu-btn').addEventListener('click', function () { els.sidenav.classList.toggle('collapsed'); });
+  $('menu-btn').addEventListener('click', toggleNav);
+  $('nav-close').addEventListener('click', closeNavDrawer);
+  $('nav-backdrop').addEventListener('click', closeNavDrawer);
+  els.sidenav.addEventListener('click', function (e) {
+    if (e.target.closest('a')) closeNavDrawer();
+  });
   $('account-btn').addEventListener('click', function (e) {
     e.stopPropagation();
     els.accountMenu.classList.toggle('hidden');
@@ -297,7 +319,7 @@
     if (!els.accountMenu.contains(e.target)) els.accountMenu.classList.add('hidden');
   });
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') closeCompose();
+    if (e.key === 'Escape') { closeCompose(); closeNavDrawer(); }
     if (e.key === 'c' && els.compose.classList.contains('hidden') && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) openCompose();
   });
   els.list.addEventListener('click', function (e) {

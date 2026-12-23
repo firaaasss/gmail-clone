@@ -2,7 +2,7 @@
 (function (global) {
   'use strict';
 
-  var USER = { name: 'Firas Abou-Shamalah', email: 'fabousha@ups.com' };
+  var USER = { name: 'Firas Abou-Shamalah', email: 'firas.abou-shamalah@bombardier.com' };
 
   var FOLDERS = [
     { id: 'inbox', name: 'Inbox', icon: '\u2709' },
@@ -17,10 +17,10 @@
   ];
 
   var LABELS = [
-    { id: 'security', name: 'Security', color: '#c5221f' },
-    { id: 'shipments', name: 'Shipments', color: '#FFB500' },
+    { id: 'security', name: 'Security', color: '#D6001C' },
+    { id: 'flightops', name: 'Flight Ops', color: '#37474f' },
     { id: 'engineering', name: 'Engineering', color: '#1a73e8' },
-    { id: 'leadership', name: 'Leadership', color: '#351C15' },
+    { id: 'leadership', name: 'Leadership', color: '#111111' },
     { id: 'hr', name: 'HR & Benefits', color: '#188038' },
     { id: 'finance', name: 'Finance', color: '#7b1fa2' },
     { id: 'vendors', name: 'Vendors', color: '#e37400' },
@@ -29,42 +29,42 @@
 
   var SENDERS = {
     security: [
-      ['UPS Security Operations', 'secops@ups.com'], ['Threat Intelligence', 'threatintel@ups.com'],
-      ['Identity & Access Mgmt', 'iam@ups.com'], ['Vulnerability Mgmt', 'vulnmgmt@ups.com'],
-      ['SOC On-Call', 'soc-oncall@ups.com'], ['Priya Natarajan', 'pnatarajan@ups.com']
+      ['Bombardier Security Operations', 'secops@bombardier.com'], ['Threat Intelligence', 'threatintel@bombardier.com'],
+      ['Identity & Access Mgmt', 'iam@bombardier.com'], ['Vulnerability Mgmt', 'vulnmgmt@bombardier.com'],
+      ['SOC On-Call', 'soc-oncall@bombardier.com'], ['Priya Natarajan', 'pnatarajan@bombardier.com']
     ],
-    shipments: [
-      ['UPS My Choice', 'mychoice@ups.com'], ['Package Tracking', 'tracking@ups.com'],
-      ['UPS Worldport Ops', 'worldport@ups.com'], ['Customs Brokerage', 'brokerage@ups.com']
+    flightops: [
+      ['Global 7500 Program', 'global7500@bombardier.com'], ['Flight Test Center', 'flighttest@bombardier.com'],
+      ['Challenger 3500 Ops', 'challenger-ops@bombardier.com'], ['Customer Support & MRO', 'mro-support@bombardier.com']
     ],
     engineering: [
-      ['Platform Engineering', 'platform-eng@ups.com'], ['Enterprise Architecture', 'ea@ups.com'],
-      ['Marcus Bell', 'mbell@ups.com'], ['Cloud Center of Excellence', 'ccoe@ups.com'],
-      ['DevOps Guild', 'devops-guild@ups.com'], ['Data Platform', 'dataplatform@ups.com']
+      ['Platform Engineering', 'platform-eng@bombardier.com'], ['Enterprise Architecture', 'ea@bombardier.com'],
+      ['Marcus Bell', 'mbell@bombardier.com'], ['Cloud Center of Excellence', 'ccoe@bombardier.com'],
+      ['DevOps Guild', 'devops-guild@bombardier.com'], ['Data Platform', 'dataplatform@bombardier.com']
     ],
     leadership: [
-      ['Office of the CISO', 'ciso-office@ups.com'], ['Executive Communications', 'exec-comms@ups.com'],
-      ['Dana Whitfield', 'dwhitfield@ups.com'], ['Strategy & Transformation', 'strategy@ups.com']
+      ['Office of the CISO', 'ciso-office@bombardier.com'], ['Executive Communications', 'exec-comms@bombardier.com'],
+      ['Dana Whitfield', 'dwhitfield@bombardier.com'], ['Strategy & Transformation', 'strategy@bombardier.com']
     ],
     hr: [
-      ['UPS People Team', 'people@ups.com'], ['Benefits Center', 'benefits@ups.com'],
-      ['UPS Learning', 'learning@ups.com'], ['Talent Acquisition', 'talent@ups.com']
+      ['Bombardier People Team', 'people@bombardier.com'], ['Benefits Center', 'benefits@bombardier.com'],
+      ['Bombardier Learning', 'learning@bombardier.com'], ['Talent Acquisition', 'talent@bombardier.com']
     ],
     finance: [
-      ['Finance Shared Services', 'fss@ups.com'], ['Procurement', 'procurement@ups.com'],
-      ['Travel & Expense', 'expense@ups.com'], ['Budget Office', 'budget@ups.com']
+      ['Finance Shared Services', 'fss@bombardier.com'], ['Procurement', 'procurement@bombardier.com'],
+      ['Travel & Expense', 'expense@bombardier.com'], ['Budget Office', 'budget@bombardier.com']
     ],
     vendors: [
-      ['Vendor Risk Management', 'vrm@ups.com'], ['Contoso Security', 'account@contoso.example'],
+      ['Vendor Risk Management', 'vrm@bombardier.com'], ['Contoso Security', 'account@contoso.example'],
       ['Northwind Cloud', 'success@northwind.example'], ['Fabrikam Networks', 'renewals@fabrikam.example']
     ],
     facilities: [
-      ['Glenlake Facilities', 'facilities@ups.com'], ['IT Service Desk', 'servicedesk@ups.com'],
-      ['Corporate Real Estate', 'cre@ups.com'], ['Parking & Transit', 'transit@ups.com']
+      ['Dorval Facilities', 'facilities@bombardier.com'], ['IT Service Desk', 'servicedesk@bombardier.com'],
+      ['Corporate Real Estate', 'cre@bombardier.com'], ['Parking & Transit', 'transit@bombardier.com']
     ],
     spam: [
       ['Prize Department', 'winner@lucky-draw.example'], ['Crypto Signals', 'alerts@coinsignal.example'],
-      ['Invoice Team', 'billing@paynow-secure.example'], ['HR Portal', 'hr-portal@ups-payroll-update.example']
+      ['Invoice Team', 'billing@paynow-secure.example'], ['HR Portal', 'hr-portal@bombardier-payroll-update.example']
     ]
   };
 
@@ -74,10 +74,10 @@
       'MFA enrollment now at {pct}%', 'Zero Trust segmentation: phase {n1} kickoff', 'Incident IR-{n4} post-mortem', 'Privileged access review due',
       'New IOC set loaded into SIEM', 'Pen test findings - {system}', 'Security champions monthly sync', 'EDR agent rollout: wave {n1}'
     ],
-    shipments: [
-      'Your shipment 1Z999AA1{n8} is out for delivery', 'Delivered: 1Z999AA1{n8}', 'Shipment exception - weather delay',
-      'Worldport sort volume report - {month}', 'Customs clearance required for 1Z999AA1{n8}', 'Delivery change request confirmed',
-      'Peak season readiness update', 'Your UPS My Choice weekly summary'
+    flightops: [
+      'Global 7500 MSN 7{n4} flight test readiness', 'Challenger 3500 delivery slot confirmed - MSN 2{n4}', 'Smart Link Plus telemetry anomaly review',
+      'Dorval completion center production report - {month}', 'Transport Canada airworthiness bulletin TC-{n4}', 'Wichita MRO hangar schedule update',
+      'Global 8000 certification milestone update', 'Weekly fleet dispatch & AOG summary'
     ],
     engineering: [
       'Design review: {system} API gateway', 'Kubernetes upgrade to 1.{n2} scheduled', 'Postmortem: {system} latency spike',
@@ -103,8 +103,8 @@
       'Partner webinar invitation', '{vendor} product roadmap briefing', 'Vendor onboarding: {vendor}', 'Pricing update effective {month}'
     ],
     facilities: [
-      'Scheduled maintenance: SSO gateway', 'Glenlake parking deck closure {dow}', 'Badge access system upgrade',
-      'Building 4 HVAC maintenance', 'Laptop refresh eligibility', 'Conference room booking changes', 'Shuttle schedule - {month}', 'Printer fleet replacement'
+      'Scheduled maintenance: SSO gateway', 'Dorval campus parking deck closure {dow}', 'Badge access system upgrade',
+      'Hangar 4 HVAC maintenance', 'Laptop refresh eligibility', 'Conference room booking changes', 'Shuttle schedule - {month}', 'Printer fleet replacement'
     ],
     spam: [
       'You have WON a $1000 gift card', 'URGENT: payroll update required', 'Invoice overdue - act now', 'Double your crypto in 24 hours',
@@ -118,10 +118,10 @@
       'Hi Firas,\n\nSee attached findings. Two highs, four mediums. Remediation owners have been assigned and due dates entered in the tracker.\n\nThanks,\n{first}',
       'Reminder: the quarterly privileged access review is due {dow}. Please certify or revoke each entitlement in the IAM portal.\n\nIdentity & Access Management'
     ],
-    shipments: [
-      'Good news! Your package is on the way and will arrive today by 7:00 PM.\n\nTracking number: 1Z999AA1{n8}\n\nUPS My Choice',
-      'Your package was delivered and left at the front desk.\n\nTracking number: 1Z999AA1{n8}\n\nThank you for choosing UPS.',
-      'Sort volume for the period came in {pct}% above forecast. Staffing adjustments for next week are attached.\n\nWorldport Operations'
+    flightops: [
+      'Flight test window is confirmed for Global 7500 MSN 7{n4} departing Wichita at 08:30 CT.\n\nTelemetry feeds will stream to Smart Link Plus.\n\nFlight Test Center',
+      'Customer acceptance flight for Challenger 3500 MSN 2{n4} completed with zero squawks. Handover paperwork is ready.\n\nBombardier Customer Support',
+      'Completion center throughput for {month} came in {pct}% ahead of schedule. Hangar allocation for next week is attached.\n\nDorval Operations'
     ],
     engineering: [
       'Hi all,\n\nThe design doc is ready for review. Key decisions: mTLS everywhere, OPA policies at the gateway, and per-tenant rate limits.\n\nComments welcome by {dow}.\n\n{first}',
@@ -131,10 +131,10 @@
     leadership: [
       'Firas,\n\nCould you review the cyber risk section of the board deck by {dow}? I want to make sure the Zero Trust milestones are accurately reflected.\n\nThanks,\nDana',
       'Please find the quarterly program update attached. Notable wins: MFA coverage {pct}%, mean time to contain down to {n1} hours.\n\nOffice of the CISO',
-      'Reminder: the roadmap review is {dow} at 2pm ET in Glenlake conference room 4B. Dial-in details in the calendar invite.'
+      'Reminder: the roadmap review is {dow} at 2pm ET in Dorval conference room 4B. Dial-in details in the calendar invite.'
     ],
     hr: [
-      'A new course has been assigned to you: {course}. Please complete it within 30 days.\n\nUPS Learning',
+      'A new course has been assigned to you: {course}. Please complete it within 30 days.\n\nBombardier Learning',
       'Open enrollment closes {dow}. Review your elections in the Benefits Center to avoid defaulting to last year\'s plan.\n\nBenefits Center',
       'Your {month} pay statement is now available in the People Portal.'
     ],
@@ -150,7 +150,7 @@
     ],
     facilities: [
       'The SSO gateway will undergo maintenance {dow} 01:00-03:00 ET. No action is required.\n\nIT Service Desk',
-      'The Glenlake parking deck level 3 will be closed {dow} for resurfacing. Please use levels 1-2 or the overflow lot.\n\nFacilities',
+      'The Dorval campus parking deck level 3 will be closed {dow} for resurfacing. Please use levels 1-2 or the overflow lot.\n\nFacilities',
       'You are eligible for a laptop refresh. Select your model in the Service Desk portal by {dow}.'
     ],
     spam: [
@@ -161,8 +161,8 @@
   };
 
   var SENT_TO = [
-    ['Dana Whitfield', 'dwhitfield@ups.com'], ['Marcus Bell', 'mbell@ups.com'], ['Priya Natarajan', 'pnatarajan@ups.com'],
-    ['Office of the CISO', 'ciso-office@ups.com'], ['Platform Engineering', 'platform-eng@ups.com'], ['Vendor Risk Management', 'vrm@ups.com']
+    ['Dana Whitfield', 'dwhitfield@bombardier.com'], ['Marcus Bell', 'mbell@bombardier.com'], ['Priya Natarajan', 'pnatarajan@bombardier.com'],
+    ['Office of the CISO', 'ciso-office@bombardier.com'], ['Platform Engineering', 'platform-eng@bombardier.com'], ['Vendor Risk Management', 'vrm@bombardier.com']
   ];
   var SENT_SUBJECTS = [
     'Re: Zero Trust roadmap review', 'Re: Board deck: cyber risk section', 'Fwd: Pen test findings - {system}', 'Re: Design review: {system} API gateway',
@@ -176,7 +176,7 @@
   var DRAFT_SUBJECTS = ['Draft: FY27 security investment memo', 'Notes for town hall Q&A', 'Re: {vendor} renewal quote', 'Zero Trust phase {n1} - open questions', ''];
 
   var FIRSTS = ['Priya', 'Marcus', 'Dana', 'Alex', 'Jordan', 'Sam', 'Maria', 'Chen'];
-  var SYSTEMS = ['Tracking', 'Billing', 'Worldport', 'My Choice', 'Brokerage', 'Fleet Telematics', 'Identity'];
+  var SYSTEMS = ['Smart Link Plus', 'Avionics Telemetry', 'Dorval Assembly', 'MRO Portal', 'Airworthiness', 'Fleet Dispatch', 'Identity'];
   var VENDORS = ['Contoso Security', 'Northwind Cloud', 'Fabrikam Networks', 'Woodgrove Analytics', 'Tailspin Labs'];
   var COURSES = ['Secure Cloud Foundations', 'Data Privacy Essentials', 'Insider Threat Awareness', 'Leading Hybrid Teams'];
   var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];

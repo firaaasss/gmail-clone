@@ -1,8 +1,8 @@
 services:
-  ups-mail:
+  bombardier-mail:
     build: .
-    image: ups-gmail-clone:latest
-    container_name: ups-mail
+    image: bombardier-gmail-clone:latest
+    container_name: bombardier-mail
     ports:
       - "8080:80"
     restart: unless-stopped

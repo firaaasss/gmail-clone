@@ -3,15 +3,23 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Inbox - fabousha@ups.com - UPS Mail</title>
-  <link rel="icon" href="assets/ups-logo.svg">
+  <meta name="application-name" content="Bombardier Mail">
+  <meta name="theme-color" content="#111111">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="Bombardier Mail">
+  <title>Inbox - firas.abou-shamalah@bombardier.com - Bombardier Mail</title>
+  <link rel="icon" type="image/svg+xml" href="assets/bombardier-logo.svg">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest" crossorigin="use-credentials">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header class="topbar">
     <button class="icon-btn" id="menu-btn" aria-label="Main menu">&#9776;</button>
     <a class="brand" href="#inbox">
-      <img src="assets/ups-logo.svg" alt="UPS" class="brand-logo">
+      <img src="assets/bombardier-logo.svg" alt="Bombardier" class="brand-logo">
+      <span class="brand-wordmark">BOMBARDIER</span>
       <span class="brand-text">Mail</span>
     </a>
     <div class="search">
@@ -19,20 +27,28 @@
       <input type="search" id="search" placeholder="Search mail" aria-label="Search mail">
     </div>
     <div class="topbar-right">
-      <button class="icon-btn" aria-label="Settings">&#9881;</button>
-      <button class="avatar-btn" id="account-btn" aria-label="UPS Account: fabousha@ups.com">
-        <img src="assets/ups-logo.svg" alt="" class="avatar">
+      <button class="icon-btn settings-btn" aria-label="Settings">&#9881;</button>
+      <button class="avatar-btn" id="account-btn" aria-label="Bombardier Account: firas.abou-shamalah@bombardier.com">
+        <img src="assets/bombardier-logo.svg" alt="" class="avatar">
       </button>
       <div class="account-menu hidden" id="account-menu">
-        <img src="assets/ups-logo.svg" alt="" class="avatar avatar-lg">
+        <img src="assets/bombardier-logo.svg" alt="" class="avatar avatar-lg">
         <div class="account-name">Firas Abou-Shamalah</div>
+        <div class="account-title">Chief Security Architect</div>
         <div class="account-email" id="account-email"></div>
       </div>
     </div>
   </header>
 
   <div class="layout">
+    <div class="nav-backdrop hidden" id="nav-backdrop"></div>
     <nav class="sidenav" id="sidenav">
+      <div class="sidenav-mobile-header">
+        <img src="assets/bombardier-logo.svg" alt="Bombardier" class="brand-logo">
+        <span class="sidenav-mobile-title">Bombardier Mail</span>
+        <span class="spacer"></span>
+        <button class="icon-btn" id="nav-close" aria-label="Close menu">&#10005;</button>
+      </div>
       <button class="compose-btn" id="compose-btn">
         <span class="compose-icon">&#43;</span> Compose
       </button>
@@ -58,7 +74,7 @@
         </div>
         <h2 class="mail-view-subject"><span id="view-subject"></span> <span class="chips" id="view-labels"></span></h2>
         <div class="mail-view-meta">
-          <img src="assets/ups-logo.svg" alt="" class="avatar">
+          <img src="assets/bombardier-logo.svg" alt="" class="avatar">
           <div>
             <div><strong id="view-from"></strong></div>
             <div class="muted">to <span id="view-to"></span></div>
@@ -71,6 +87,10 @@
     </main>
   </div>
 
+  <button class="fab-compose" id="fab-compose" aria-label="Compose">
+    <span class="compose-icon">&#43;</span><span>Compose</span>
+  </button>
+
   <div class="compose hidden" id="compose" role="dialog" aria-label="New Message">
     <div class="compose-header">
       <span>New Message</span>
@@ -78,6 +98,7 @@
       <button class="icon-btn light" id="compose-close" aria-label="Close">&#10005;</button>
     </div>
     <form id="compose-form" autocomplete="off">
+      <div class="compose-row compose-from"><label>From</label><span id="compose-from"></span></div>
       <div class="compose-row"><label for="to">To</label><input id="to" name="to" type="text" required></div>
       <div class="compose-row"><input id="subject" name="subject" type="text" placeholder="Subject"></div>
       <textarea id="body" name="body" placeholder="" rows="10"></textarea>
