@@ -4,12 +4,12 @@
   var USER = MockMail.USER;
   var SIGNATURE = [
     'Firas Abou-Shamalah',
-    'fabousha@ups.com',
+    'fabousha@bombardier.com',
     'Chief Security Architect',
-    'UPS HQ',
-    '55 Glenlake Parkway, NE, Atlanta, Georgia 30328'
+    'Bombardier Aviation HQ',
+    '400 Côte-Vertu Road West, Dorval, Québec H4S 1Y9'
   ].join('\n');
-  var STORAGE_KEY = 'ups-mail-sent';
+  var STORAGE_KEY = 'bombardier-mail-sent';
   var PAGE_SIZE = 50;
 
   var messages = MockMail.generate(400).concat(loadSent());
@@ -133,7 +133,7 @@
     els.pager.textContent = msgs.length ? (start + 1) + '-' + (start + pageMsgs.length) + ' of ' + msgs.length : '';
     $('prev-page').disabled = state.page === 0;
     $('next-page').disabled = state.page >= pages - 1;
-    document.title = scopeTitle() + ' - ' + USER.email + ' - UPS Mail';
+    document.title = scopeTitle() + ' - ' + USER.email + ' - Bombardier Mail';
 
     els.list.innerHTML = '';
     if (!msgs.length) {
