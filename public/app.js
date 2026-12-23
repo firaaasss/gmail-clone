@@ -4,7 +4,7 @@
   var USER = MockMail.USER;
   var SIGNATURE = [
     'Firas Abou-Shamalah',
-    'fabousha@bombardier.com',
+    'firas.abou-shamalah@bombardier.com',
     'Chief Security Architect',
     'Bombardier Aviation HQ',
     '400 Côte-Vertu Road West, Dorval, Québec H4S 1Y9'
@@ -27,6 +27,7 @@
   };
 
   $('account-email').textContent = USER.email;
+  $('compose-from').textContent = USER.email;
   $('compose-signature').textContent = SIGNATURE;
 
   function loadSent() {

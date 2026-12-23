@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="application-name" content="Bombardier Mail">
   <meta name="theme-color" content="#111111">
-  <title>Inbox - fabousha@bombardier.com - Bombardier Mail</title>
+  <title>Inbox - firas.abou-shamalah@bombardier.com - Bombardier Mail</title>
   <link rel="icon" type="image/svg+xml" href="assets/bombardier-logo.svg">
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -23,12 +23,13 @@
     </div>
     <div class="topbar-right">
       <button class="icon-btn" aria-label="Settings">&#9881;</button>
-      <button class="avatar-btn" id="account-btn" aria-label="Bombardier Account: fabousha@bombardier.com">
+      <button class="avatar-btn" id="account-btn" aria-label="Bombardier Account: firas.abou-shamalah@bombardier.com">
         <img src="assets/bombardier-logo.svg" alt="" class="avatar">
       </button>
       <div class="account-menu hidden" id="account-menu">
         <img src="assets/bombardier-logo.svg" alt="" class="avatar avatar-lg">
         <div class="account-name">Firas Abou-Shamalah</div>
+        <div class="account-title">Chief Security Architect</div>
         <div class="account-email" id="account-email"></div>
       </div>
     </div>
@@ -81,6 +82,7 @@
       <button class="icon-btn light" id="compose-close" aria-label="Close">&#10005;</button>
     </div>
     <form id="compose-form" autocomplete="off">
+      <div class="compose-row compose-from"><label>From</label><span id="compose-from"></span></div>
       <div class="compose-row"><label for="to">To</label><input id="to" name="to" type="text" required></div>
       <div class="compose-row"><input id="subject" name="subject" type="text" placeholder="Subject"></div>
       <textarea id="body" name="body" placeholder="" rows="10"></textarea>

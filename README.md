@@ -1,6 +1,6 @@
 # Bombardier Mail – Gmail clone (demo)
 
-A Bombardier-branded, Gmail-style webmail demo: inbox, left nav with **Compose**, a bottom-right compose window, and a **Sent** folder. Signed-in identity is `fabousha@bombardier.com`; the Bombardier logo is used for the header and the account avatar.
+A Bombardier-branded, Gmail-style webmail demo: inbox, left nav with **Compose**, a bottom-right compose window, and a **Sent** folder. Signed-in identity is `firas.abou-shamalah@bombardier.com`; the Bombardier logo is used for the header and the account avatar.
 
 > **Email sending is mocked.** Clicking **Send** never contacts a mail server, API, or any network endpoint. Messages are stored in the browser (localStorage) under the **Sent** folder and the standard "Message sent" toast is shown. **Nothing is actually delivered.**
 
@@ -29,7 +29,7 @@ Stop with `Ctrl+C` (or `docker compose down`).
 
 ## Demo click-through
 
-1. Open <http://localhost:8080> – header and avatar show the Bombardier logo, signed in as `fabousha@bombardier.com`.
+1. Open <http://localhost:8080> – header and avatar show the Bombardier logo, signed in as `firas.abou-shamalah@bombardier.com`.
 2. Click **Compose** (bottom-right window opens).
 3. Enter a recipient, subject, and body. The Bombardier signature block shown under the body is appended automatically on send.
 4. Click **Send** – the "Message sent" toast appears.

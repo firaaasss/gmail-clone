@@ -2,7 +2,7 @@
 (function (global) {
   'use strict';
 
-  var USER = { name: 'Firas Abou-Shamalah', email: 'fabousha@bombardier.com' };
+  var USER = { name: 'Firas Abou-Shamalah', email: 'firas.abou-shamalah@bombardier.com' };
 
   var FOLDERS = [
     { id: 'inbox', name: 'Inbox', icon: '\u2709' },
