@@ -256,9 +256,10 @@ body {
     border-radius: 0; z-index: 60;
   }
   .compose-header { border-radius: 0; height: 52px; }
-  .compose form { flex: 1; min-height: 0; }
+  .compose form { flex: 1; min-height: 0; overflow-y: auto; }
+  .compose-row, .compose-signature, .compose-footer { flex-shrink: 0; }
   .compose-row input, .compose textarea { font-size: 16px; }
-  .compose textarea { flex: 1; min-height: 120px; }
+  .compose textarea { flex: 1; min-height: 80px; }
   .compose-footer { padding-bottom: calc(12px + env(safe-area-inset-bottom)); border-top: 1px solid var(--border); }
 
   .toast {
