@@ -27,7 +27,7 @@
       <input type="search" id="search" placeholder="Search mail" aria-label="Search mail">
     </div>
     <div class="topbar-right">
-      <button class="icon-btn" aria-label="Settings">&#9881;</button>
+      <button class="icon-btn settings-btn" aria-label="Settings">&#9881;</button>
       <button class="avatar-btn" id="account-btn" aria-label="Bombardier Account: firas.abou-shamalah@bombardier.com">
         <img src="assets/bombardier-logo.svg" alt="" class="avatar">
       </button>
@@ -41,7 +41,14 @@
   </header>
 
   <div class="layout">
+    <div class="nav-backdrop hidden" id="nav-backdrop"></div>
     <nav class="sidenav" id="sidenav">
+      <div class="sidenav-mobile-header">
+        <img src="assets/bombardier-logo.svg" alt="Bombardier" class="brand-logo">
+        <span class="sidenav-mobile-title">Bombardier Mail</span>
+        <span class="spacer"></span>
+        <button class="icon-btn" id="nav-close" aria-label="Close menu">&#10005;</button>
+      </div>
       <button class="compose-btn" id="compose-btn">
         <span class="compose-icon">&#43;</span> Compose
       </button>
@@ -79,6 +86,10 @@
       </section>
     </main>
   </div>
+
+  <button class="fab-compose" id="fab-compose" aria-label="Compose">
+    <span class="compose-icon">&#43;</span><span>Compose</span>
+  </button>
 
   <div class="compose hidden" id="compose" role="dialog" aria-label="New Message">
     <div class="compose-header">
